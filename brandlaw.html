@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandLaw — Understanding Trademark Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFF1B5;
+    --blue: #C1DBE8;
+    --brown: #43302E;
+    --cream: #FAF6EE;
+    --cream-dark: #F0EAD9;
+    --brown-light: #7a5c58;
+    --brown-mid: #5c3f3c;
+    --text: #2a1f1e;
+    --shadow: rgba(67,48,46,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--brown);
+    border-bottom: 3px solid var(--gold);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    gap: 0;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+    margin-right: 2rem;
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--blue); }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255,241,181,0.75);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 0.9rem;
+    height: 64px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--blue);
+    background: rgba(193,219,232,0.08);
+  }
+
+  .nav-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    position: relative;
+  }
+  .nav-search {
+    background: rgba(255,241,181,0.12);
+    border: 1.5px solid rgba(255,241,181,0.3);
+    border-radius: 24px;
+    padding: 0.4rem 1rem 0.4rem 2.2rem;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    outline: none;
+    width: 200px;
+    transition: width 0.3s, border-color 0.2s;
+  }
+  .nav-search::placeholder { color: rgba(255,241,181,0.45); }
+  .nav-search:focus { width: 260px; border-color: var(--gold); }
+  .search-icon {
+    position: absolute;
+    left: 0.65rem;
+    color: rgba(255,241,181,0.5);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+
+  /* ── SEARCH RESULTS DROPDOWN ── */
+  #search-results {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 340px;
+    background: var(--brown);
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    z-index: 2000;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+  .sr-header {
+    padding: 0.6rem 1rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    border-bottom: 1px solid rgba(255,241,181,0.15);
+  }
+  .sr-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,241,181,0.08);
+    transition: background 0.15s;
+  }
+  .sr-item:hover { background: rgba(193,219,232,0.12); }
+  .sr-item-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    color: var(--gold);
+    margin-bottom: 0.18rem;
+  }
+  .sr-item-sub {
+    font-size: 0.72rem;
+    color: rgba(255,241,181,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .sr-empty {
+    padding: 1.2rem 1rem;
+    color: rgba(255,241,181,0.45);
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HOME ── */
+  #page-home {
+    padding-top: 64px;
+  }
+
+  .hero {
+    background: var(--brown);
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 80%, rgba(193,219,232,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 20%, rgba(255,241,181,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1.08;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--blue);
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: rgba(255,241,181,0.65);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2.2rem;
+    border-radius: 2px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+  .hero-cta:hover { background: var(--blue); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,241,181,0.3);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: '↓';
+    font-size: 1rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── HOME SECTION CARDS ── */
+  .home-section {
+    padding: 5rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .home-section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .home-section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--cream-dark);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .topic-card {
+    background: white;
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px var(--shadow);
+  }
+  .card-accent {
+    height: 4px;
+    background: linear-gradient(90deg, var(--brown) 60%, var(--blue) 100%);
+  }
+  .card-body {
+    padding: 1.75rem;
+  }
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--cream-dark);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #6b5450;
+    margin-bottom: 1.5rem;
+  }
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brown);
+    border: 1.5px solid var(--brown);
+    padding: 0.5rem 1.1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    background: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .card-btn:hover { background: var(--brown); color: var(--gold); }
+  .card-btn svg { width: 12px; height: 12px; }
+
+  /* ── DOCTRINE FILLER ── */
+  .doctrine-strip {
+    background: var(--brown);
+    padding: 4.5rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .doctrine-strip::before {
+    content: '"';
+    position: absolute;
+    top: -1rem;
+    left: 3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    color: rgba(255,241,181,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .doctrine-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .doctrine-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .doctrine-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(193,219,232,0.2);
+  }
+  .doctrines-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .doctrine-card {
+    background: rgba(255,241,181,0.04);
+    border: 1px solid rgba(255,241,181,0.12);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .doctrine-card:hover { background: rgba(255,241,181,0.08); }
+  .doctrine-flag {
+    font-size: 1.8rem;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+  .doctrine-country {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.4rem;
+  }
+  .doctrine-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .doctrine-desc {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: rgba(255,241,181,0.55);
+  }
+
+  /* ── INNER PAGE ── */
+  .inner-page {
+    padding-top: 64px;
+    min-height: 100vh;
+  }
+  .inner-hero {
+    background: var(--brown);
+    padding: 4rem 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .inner-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(ellipse at 100% 100%, rgba(193,219,232,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .inner-hero-back {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+    border: none;
+    background: none;
+    transition: opacity 0.2s;
+  }
+  .inner-hero-back:hover { opacity: 0.7; }
+  .inner-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1.15;
+    max-width: 700px;
+  }
+  .inner-hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(255,241,181,0.55);
+    margin-top: 0.75rem;
+  }
+
+  .inner-content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+  }
+  .content-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--gold);
+  }
+  .content-h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--brown-mid);
+    margin: 1.5rem 0 0.6rem;
+  }
+  .content-p {
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: #3d2c2a;
+    margin-bottom: 0.9rem;
+  }
+  .content-ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  .content-ul li {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #3d2c2a;
+    padding-left: 1.4rem;
+    position: relative;
+    margin-bottom: 0.35rem;
+  }
+  .content-ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--brown-light);
+    font-size: 0.7rem;
+    top: 0.2em;
+  }
+
+  .highlight-box {
+    background: var(--gold);
+    border-left: 4px solid var(--brown);
+    border-radius: 0 4px 4px 0;
+    padding: 1.1rem 1.4rem;
+    margin: 1.5rem 0;
+  }
+  .highlight-box p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--brown);
+    margin: 0;
+  }
+  .highlight-box strong { font-weight: 600; }
+
+  .blue-box {
+    background: var(--blue);
+    border-left: 4px solid var(--brown);
+    border-radius: 0 4px 4px 0;
+    padding: 1.1rem 1.4rem;
+    margin: 1.5rem 0;
+  }
+  .blue-box p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--brown);
+    margin: 0;
+  }
+
+  .case-block {
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .case-header {
+    background: var(--brown);
+    padding: 0.75rem 1.1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .case-body { padding: 1rem 1.1rem; }
+  .case-body p {
+    font-size: 0.87rem;
+    line-height: 1.7;
+    color: #3d2c2a;
+    margin-bottom: 0.5rem;
+  }
+  .case-body p:last-child { margin-bottom: 0; }
+  .case-principle {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-top: 0.5rem;
+  }
+
+  .process-steps {
+    counter-reset: steps;
+    padding: 0;
+    list-style: none;
+  }
+  .process-step {
+    counter-increment: steps;
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--brown);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .step-num::before { content: counter(steps); }
+  .step-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 0.3rem;
+  }
+  .step-content p {
+    font-size: 0.87rem;
+    line-height: 1.7;
+    color: #3d2c2a;
+  }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .glossary-item {
+    background: var(--cream-dark);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+  }
+  .glossary-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 0.3rem;
+  }
+  .glossary-def {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #5c4240;
+  }
+
+  .links-list {
+    list-style: none;
+    padding: 0;
+  }
+  .links-list li {
+    margin-bottom: 0.75rem;
+  }
+  .links-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--brown);
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(67,48,46,0.25);
+    padding-bottom: 0.1rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .links-list a:hover { color: var(--brown-mid); border-color: var(--brown); }
+  .links-list .link-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 3px solid rgba(255,241,181,0.15);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .footer-logo span { color: var(--blue); }
+  .footer-copy {
+    font-size: 0.74rem;
+    color: rgba(255,241,181,0.35);
+  }
+
+  /* ── UTIL ── */
+  .divider {
+    height: 1px;
+    background: var(--cream-dark);
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 768px) {
+    .home-section { padding: 3rem 1.5rem; }
+    .doctrine-inner { padding: 0 1.5rem; }
+    .inner-hero { padding: 3rem 1.5rem 2rem; }
+    .inner-content { padding: 2.5rem 1.5rem 4rem; }
+    footer { padding: 2rem 1.5rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { max-width: 50vw; }
+    .nav-search { width: 130px; }
+    .nav-search:focus { width: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">Brand<span>Law</span></span>
+  <div class="nav-links">
+    <button class="nav-btn" onclick="showPage('what-is')">What is a Trademark?</button>
+    <button class="nav-btn" onclick="showPage('eligibility')">Trademark Eligibility</button>
+    <button class="nav-btn" onclick="showPage('registration')">Registration Process</button>
+    <button class="nav-btn" onclick="showPage('enforcement')">Enforcement & Protection</button>
+    <button class="nav-btn" onclick="showPage('renewal')">Renewal & Maintenance</button>
+    <button class="nav-btn" onclick="showPage('cases')">Key Cases</button>
+    <button class="nav-btn" onclick="showPage('global')">Going Global</button>
+    <button class="nav-btn" onclick="showPage('glossary')">Glossary & Links</button>
+  </div>
+  <div class="nav-search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="nav-search" type="text" placeholder="Search topics…" id="searchInput" oninput="handleSearch(this.value)" onfocus="handleSearch(this.value)" onblur="delayHideSearch()">
+    <div id="search-results"></div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  HOME PAGE                                         -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">India's Trademark Knowledge Hub</p>
+    <h1 class="hero-title">Brand<em>Law</em></h1>
+    <p class="hero-tagline">Understanding Trademark Registration</p>
+    <button class="hero-cta" onclick="document.getElementById('home-cards').scrollIntoView({behavior:'smooth'})">Explore Topics</button>
+    <div class="scroll-hint">Scroll to explore</div>
+  </section>
+
+  <!-- SECTION 1: What is + Eligibility -->
+  <section class="home-section" id="home-cards">
+    <div class="home-section-label">Core Concepts</div>
+    <div class="cards-grid">
+      <div class="topic-card">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-num">01</div>
+          <h3 class="card-title">What is a Trademark?</h3>
+          <p class="card-desc">A trademark is any sign that identifies the source of goods or services — from brand names and logos to colours and packaging shapes. Under the Trade Marks Act 1999, it must be graphically representable and sufficiently distinctive.</p>
+          <button class="card-btn" onclick="showPage('what-is')">Read More <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--blue) 60%,var(--gold))"></div>
+        <div class="card-body">
+          <div class="card-num">02</div>
+          <h3 class="card-title">Trademark Eligibility in India</h3>
+          <p class="card-desc">Not every mark qualifies. Learn what can be registered — and what cannot. From the absolute grounds for refusal (Section 9) to the relativity of confusion (Section 11), understand where your brand stands.</p>
+          <button class="card-btn" onclick="showPage('eligibility')">Read More <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTRINE STRIP 1 -->
+  <div class="doctrine-strip">
+    <div class="doctrine-inner">
+      <div class="doctrine-label">Trademark Doctrines Around the World</div>
+      <div class="doctrines-row">
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇺🇸</span>
+          <div class="doctrine-country">United States</div>
+          <div class="doctrine-name">Acquired Distinctiveness</div>
+          <p class="doctrine-desc">Under US law, a descriptive mark can become protectable if it acquires "secondary meaning" — i.e., consumers associate it with a specific source rather than the product category.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇪🇺</span>
+          <div class="doctrine-country">European Union</div>
+          <div class="doctrine-name">The Coexistence Doctrine</div>
+          <p class="doctrine-desc">The EU recognises that two similar marks in different territories may coexist through honest concurrent use agreements, provided consumer confusion is minimised.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇬🇧</span>
+          <div class="doctrine-country">United Kingdom</div>
+          <div class="doctrine-name">Passing Off Trinity</div>
+          <p class="doctrine-desc">British courts rely on the "classical trinity" — goodwill, misrepresentation, and damage — to protect unregistered marks, a doctrine later adopted by Indian courts.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇫🇷</span>
+          <div class="doctrine-country">France</div>
+          <div class="doctrine-name">Droit Moral in Branding</div>
+          <p class="doctrine-desc">France extends a moral rights framework to brand identity, recognising that a brand's integrity and creator's vision deserve protection beyond mere commercial interest.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Registration + Enforcement -->
+  <section class="home-section">
+    <div class="home-section-label">Legal Processes</div>
+    <div class="cards-grid">
+      <div class="topic-card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--gold) 40%,var(--brown))"></div>
+        <div class="card-body">
+          <div class="card-num">03</div>
+          <h3 class="card-title">Trademark Registration Process</h3>
+          <p class="card-desc">The registration journey follows a six-step sequence: Search → Application → Examination → Publication → Opposition → Registration. Each stage has specific legal requirements and timelines under Sections 18–23.</p>
+          <button class="card-btn" onclick="showPage('registration')">Read More <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--brown-light) 50%,var(--blue))"></div>
+        <div class="card-body">
+          <div class="card-num">04</div>
+          <h3 class="card-title">Enforcement & Protection</h3>
+          <p class="card-desc">What happens when someone copies your brand? Explore the distinction between registered trademark infringement (Section 29) and the common law remedy of passing off, plus civil and criminal remedies available.</p>
+          <button class="card-btn" onclick="showPage('enforcement')">Read More <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTRINE STRIP 2 -->
+  <div class="doctrine-strip">
+    <div class="doctrine-inner">
+      <div class="doctrine-label">Global Perspectives on Brand Protection</div>
+      <div class="doctrines-row">
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇩🇪</span>
+          <div class="doctrine-country">Germany</div>
+          <div class="doctrine-name">Trade Dress Protection</div>
+          <p class="doctrine-desc">Germany has an expansive concept of trade dress (Ausstattung), protecting the overall commercial appearance of a product, including its packaging, shape, and colour scheme.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇯🇵</span>
+          <div class="doctrine-country">Japan</div>
+          <div class="doctrine-name">First-to-File System</div>
+          <p class="doctrine-desc">Japan operates a strict first-to-file trademark regime, meaning registration date determines ownership — prior use does not confer rights without formal application.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇨🇳</span>
+          <div class="doctrine-country">China</div>
+          <div class="doctrine-name">Anti-Squatting Provisions</div>
+          <p class="doctrine-desc">China has strengthened laws against trademark squatting — where bad-faith actors register well-known foreign brands before the rightful owners can file locally.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇦🇺</span>
+          <div class="doctrine-country">Australia</div>
+          <div class="doctrine-name">Defensive Trademark Registration</div>
+          <p class="doctrine-desc">Australia allows owners of well-known marks to register "defensive trademarks" in unrelated categories, preventing misuse even where no actual confusion would occur.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Renewal + Cases -->
+  <section class="home-section">
+    <div class="home-section-label">Maintenance & Precedents</div>
+    <div class="cards-grid">
+      <div class="topic-card">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-num">05</div>
+          <h3 class="card-title">Renewal & Maintenance</h3>
+          <p class="card-desc">A registered trademark lasts ten years. Renewal is not automatic — owners must file applications before expiry, pay fees, and act within a six-month grace period if they miss the deadline. Failure risks permanent loss.</p>
+          <button class="card-btn" onclick="showPage('renewal')">Read More <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--blue) 60%,var(--gold))"></div>
+        <div class="card-body">
+          <div class="card-num">06</div>
+          <h3 class="card-title">Key Cases</h3>
+          <p class="card-desc">Indian courts have shaped trademark law through landmark decisions — from the Colgate packaging dispute to the Bajaj name case. Real cases make abstract legal principles concrete and understandable.</p>
+          <button class="card-btn" onclick="showPage('cases')">Read More <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTRINE STRIP 3 -->
+  <div class="doctrine-strip">
+    <div class="doctrine-inner">
+      <div class="doctrine-label">International Trademark Treaties</div>
+      <div class="doctrines-row">
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🌍</span>
+          <div class="doctrine-country">WIPO — Madrid System</div>
+          <div class="doctrine-name">One Application, Many Countries</div>
+          <p class="doctrine-desc">The Madrid Protocol allows brand owners to seek protection in over 130 countries through a single application filed with their home IP office.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇧🇷</span>
+          <div class="doctrine-country">Brazil</div>
+          <div class="doctrine-name">Distinctiveness Through Use</div>
+          <p class="doctrine-desc">Brazilian courts recognise that a mark can acquire distinctiveness through long-standing use even if it was initially descriptive — similar to India's Section 9 proviso.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇿🇦</span>
+          <div class="doctrine-country">South Africa</div>
+          <div class="doctrine-name">Dilution Protection</div>
+          <p class="doctrine-desc">South Africa protects famous marks from dilution — the gradual weakening of a mark's distinctiveness even without direct competition or consumer confusion.</p>
+        </div>
+        <div class="doctrine-card">
+          <span class="doctrine-flag">🇨🇦</span>
+          <div class="doctrine-country">Canada</div>
+          <div class="doctrine-name">Use-Based Rights</div>
+          <p class="doctrine-desc">Canada historically granted trademark rights based on prior use rather than registration — a balance now shifting with its 2019 reforms toward a modern registration system.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Global + Glossary -->
+  <section class="home-section">
+    <div class="home-section-label">Expansion & Reference</div>
+    <div class="cards-grid">
+      <div class="topic-card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--gold) 30%,var(--blue) 100%)"></div>
+        <div class="card-body">
+          <div class="card-num">07</div>
+          <h3 class="card-title">Going Global</h3>
+          <p class="card-desc">An Indian registration only protects your brand within India. Explore the Madrid Protocol, direct country-by-country filing, and regional systems like the EU Trademark and ARIPO for international expansion.</p>
+          <button class="card-btn" onclick="showPage('global')">Read More <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="card-accent" style="background:linear-gradient(90deg,var(--brown-light) 40%,var(--gold))"></div>
+        <div class="card-body">
+          <div class="card-num">08</div>
+          <h3 class="card-title">Glossary & Useful Links</h3>
+          <p class="card-desc">Plain-language definitions of key trademark terms — from "passing off" and "trade dress" to "well-known mark" and "deceptive similarity" — alongside links to official Indian and international resources.</p>
+          <button class="card-btn" onclick="showPage('glossary')">Read More <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Brand<span>Law</span></div>
+    <div class="footer-copy">© 2024 BrandLaw · Understanding Trademark Registration in India</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  PAGE: WHAT IS A TRADEMARK                         -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-what-is" class="page inner-page">
+  <div class="inner-hero">
+    <button class="inner-hero-back" onclick="showPage('home')">← Back to Home</button>
+    <h1 class="inner-hero-title">What is a Trademark?</h1>
+    <p class="inner-hero-sub">Definition, purpose and value under the Trade Marks Act, 1999</p>
+  </div>
+  <div class="inner-content">
+    <div class="content-section">
+      <h2 class="content-h2">Definition</h2>
+      <p class="content-p">A trademark is any sign that identifies and distinguishes the source of goods or services of one business from those of others. It acts as a badge of origin — signalling to consumers where a product comes from.</p>
+      <div class="highlight-box">
+        <p><strong>Section 2(1)(zb)</strong> of the Trade Marks Act, 1999 defines a "trademark" as a mark capable of being graphically represented and able to distinguish goods or services of one person from those of others.</p>
+      </div>
+      <p class="content-p">The term <strong>"mark"</strong> is defined under <strong>Section 2(1)(m)</strong> and includes names, words, logos, labels, numerals, the shape of goods, packaging, and colour combinations.</p>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">What Can Constitute a Trademark?</h2>
+      <ul class="content-ul">
+        <li>A brand name (e.g., "Tata" or "Amul")</li>
+        <li>A logo or symbol</li>
+        <li>A tagline or slogan</li>
+        <li>The shape of goods or their packaging</li>
+        <li>A colour combination</li>
+        <li>Numerals or letters</li>
+      </ul>
+      <p class="content-p">In practice, any feature that facilitates a consumer establishing an association between a product or service and its origin — and is sufficiently distinctive — can qualify as a trademark.</p>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Why Do Trademarks Matter?</h2>
+      <h3 class="content-h3">Legal Protection</h3>
+      <p class="content-p">Trademarks provide businesses with the exclusive right to use a mark in connection with certain goods or services, restricting others from using a confusingly similar mark.</p>
+      <h3 class="content-h3">Commercial Value</h3>
+      <p class="content-p">Trademark owners can build a business identity and grow brand value over time. Strong trademarks help companies build trust with consumers, differentiate from competitors, and expand through franchising or licensing. In time, trademarks can become highly valuable intangible assets.</p>
+      <div class="blue-box">
+        <p><strong>Example:</strong> The name "Apple" for electronics has developed such a strong association with its source that it is worth far more than its literal meaning. Trademark law protects precisely this kind of association.</p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">Brand<span>Law</span></div>
+    <div class="footer-copy">© 2024 BrandLaw</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  PAGE: ELIGIBILITY                                 -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-eligibility" class="page inner-page">
+  <div class="inner-hero">
+    <button class="inner-hero-back" onclick="showPage('home')">← Back to Home</button>
+    <h1 class="inner-hero-title">Trademark Eligibility in India</h1>
+    <p class="inner-hero-sub">What can be registered, what cannot, and the spectrum of distinctiveness</p>
+  </div>
+  <div class="inner-content">
+
+    <div class="content-section">
+      <h2 class="content-h2">What Can Be Registered?</h2>
+      <p class="content-p">A trademark may be registered if it satisfies two essential conditions arising from Section 2(1)(zb) and applied through Section 9:</p>
+      <ul class="content-ul">
+        <li>It must be capable of <strong>graphical representation</strong></li>
+        <li>It must be capable of <strong>distinguishing</strong> the goods or services of one person from those of others</li>
+      </ul>
+      <p class="content-p">Accordingly, brand names, logos, slogans, product shapes, packaging, and colour combinations may all be registered — provided the mark is distinctive and not commonly used in trade.</p>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Absolute Grounds for Refusal — Section 9</h2>
+      <p class="content-p">Under <strong>Section 9(1)</strong>, a trademark shall not be registered if it:</p>
+      <ul class="content-ul">
+        <li>Lacks distinctive character</li>
+        <li>Consists exclusively of descriptive indications relating to quality, quantity, purpose, or geographical origin</li>
+        <li>Has become customary in the current language or established trade practices</li>
+      </ul>
+      <p class="content-p">Under <strong>Section 9(2)</strong>, a mark is also refused if it is likely to deceive, is offensive or contrary to morality, hurts religious sentiments, or is prohibited under law.</p>
+      <div class="highlight-box">
+        <p><strong>Exception (Section 9 Proviso):</strong> Even a descriptive mark may be registered if it has acquired distinctiveness through long and continuous use — i.e., consumers already associate it with a specific source.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Relative Grounds for Refusal — Section 11</h2>
+      <p class="content-p"><strong>Section 11(1)</strong> bars registration if a mark is identical or similar to an earlier trademark and is likely to cause confusion when applied to similar goods or services. Courts assess visual and phonetic similarities, as well as the overall impression.</p>
+      <p class="content-p"><strong>Section 11(2)</strong> extends protection to well-known trademarks — even if goods or services are unrelated, a new mark may be refused if it takes unfair advantage of or is detrimental to the distinctiveness or reputation of a well-known mark.</p>
+      <div class="blue-box">
+        <p><strong>Example:</strong> "Adibas" for footwear would likely be refused — it is too similar to "Adidas" and risks misleading consumers.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">The Distinctiveness Spectrum</h2>
+      <p class="content-p">Trademarks are categorised along a spectrum based on inherent strength:</p>
+      <ul class="content-ul">
+        <li><strong>Generic marks</strong> — identify the actual product; cannot be protected (e.g., "Milk" for milk)</li>
+        <li><strong>Descriptive marks</strong> — describe a characteristic; registrable only with acquired distinctiveness</li>
+        <li><strong>Suggestive marks</strong> — require imagination to connect to the product; inherently distinctive</li>
+        <li><strong>Arbitrary marks</strong> — common words used in unrelated contexts (e.g., "Apple" for electronics)</li>
+        <li><strong>Fanciful marks</strong> — invented words with no prior meaning (e.g., "Kodak"); strongest protection</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Well-Known Trademarks</h2>
+      <p class="content-p">Recognised under <strong>Section 2(1)(zg)</strong> and further protected under <strong>Section 11(2)</strong>, well-known trademarks receive broader protection beyond registered goods/services. Sections 11(6) to 11(9) outline criteria including public recognition, duration of use, geographical reach, and advertising expenditure.</p>
+      <div class="blue-box">
+        <p><strong>Example:</strong> Using the mark "Google" for unrelated services may still be refused because it trades on the reputation of a globally well-known trademark.</p>
+      </div>
+    </div>
+
+  </div>
+  <footer><div class="footer-logo">Brand<span>Law</span></div><div class="footer-copy">© 2024 BrandLaw</div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  PAGE: REGISTRATION                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-registration" class="page inner-page">
+  <div class="inner-hero">
+    <button class="inner-hero-back" onclick="showPage('home')">← Back to Home</button>
+    <h1 class="inner-hero-title">Trademark Registration Process</h1>
+    <p class="inner-hero-sub">A six-step journey from search to certificate</p>
+  </div>
+  <div class="inner-content">
+
+    <div class="content-section">
+      <h2 class="content-h2">The Registration Sequence</h2>
+      <div class="highlight-box">
+        <p><strong>Search → Application → Examination → Publication → Opposition → Registration</strong><br>Each stage ensures administrative scrutiny and public participation before rights are granted.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Step-by-Step Process</h2>
+      <ol class="process-steps">
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Application — Section 18</h4>
+            <p>The applicant files an application before the Registrar, providing the trademark and its relevant class description. Trademarks protect within specific classes of goods/services, making proper classification critical.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Examination — Section 19</h4>
+            <p>The Registrar examines the application against statutory requirements — particularly distinctiveness (Section 9) and conflicts with existing marks (Section 11). If issues arise, the applicant must respond.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Publication — Section 20</h4>
+            <p>Once accepted, the application is published in the Trade Marks Journal, allowing public scrutiny for transparency and to invite opposition.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Opposition — Section 21</h4>
+            <p>During the opposition period, anyone may oppose registration. Both the applicant and opposing party must submit evidence and arguments; the Registrar adjudicates the dispute.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Registration — Section 23</h4>
+            <p>If no opposition is filed — or if the applicant wins the opposition — the trademark is registered and a certificate of exclusive rights is issued.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Duration & Renewal — Section 25</h4>
+            <p>A registered trademark lasts ten years and can be renewed indefinitely provided renewal fees are paid. Failure to renew may result in removal from the registry, though a restoration window exists.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Objection Reply Checklist</h2>
+      <p class="content-p">If your trademark receives an examination objection, ensure your response:</p>
+      <ul class="content-ul">
+        <li>Explains how your brand is <strong>unique</strong> and not descriptive</li>
+        <li>Provides proof of <strong>use</strong> (advertisements, website screenshots, invoices)</li>
+        <li>Demonstrates why customers will <strong>not be confused</strong> with existing marks</li>
+        <li>Is submitted clearly and <strong>within deadlines</strong></li>
+      </ul>
+    </div>
+
+  </div>
+  <footer><div class="footer-logo">Brand<span>Law</span></div><div class="footer-copy">© 2024 BrandLaw</div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  PAGE: ENFORCEMENT                                 -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-enforcement" class="page inner-page">
+  <div class="inner-hero">
+    <button class="inner-hero-back" onclick="showPage('home')">← Back to Home</button>
+    <h1 class="inner-hero-title">Enforcement & Protection</h1>
+    <p class="inner-hero-sub">Infringement, passing off, and the remedies available to brand owners</p>
+  </div>
+  <div class="inner-content">
+
+    <div class="content-section">
+      <h2 class="content-h2">What to Do If Someone Copies Your Trademark</h2>
+      <p class="content-p">Trademark protection requires active enforcement. If unauthorised use occurs, the owner may:</p>
+      <ul class="content-ul">
+        <li>Issue a <strong>cease-and-desist notice</strong></li>
+        <li>Initiate <strong>civil proceedings</strong> for injunctions and damages</li>
+        <li>Lodge a <strong>criminal complaint</strong> for counterfeiting</li>
+      </ul>
+      <p class="content-p">Timely action is important to prevent dilution of brand value and preserve legal standing.</p>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Trademark Infringement — Section 29</h2>
+      <p class="content-p">Section 29 provides that using someone else's registered trademark without permission — in a way that is identical or deceptively similar — and that is likely to confuse the public constitutes infringement. Examples include:</p>
+      <ul class="content-ul">
+        <li>Using an identical mark for identical goods</li>
+        <li>Using a similar mark for similar goods</li>
+        <li>Using a famous mark for the same or even different goods (in certain circumstances)</li>
+      </ul>
+      <div class="blue-box">
+        <p><strong>Example:</strong> Using a logo closely resembling a famous sports brand's logo for the same or similar products would constitute trademark infringement.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Passing Off — Common Law Remedy</h2>
+      <p class="content-p">Unregistered trademarks are protected through the doctrine of passing off, which prevents misrepresentation of goods or services as being from a different source. To succeed, the plaintiff must establish three elements:</p>
+      <ul class="content-ul">
+        <li><strong>Goodwill</strong> — the mark has reputation in the marketplace</li>
+        <li><strong>Misrepresentation</strong> — the defendant's conduct misleads consumers</li>
+        <li><strong>Damage</strong> — actual or likely harm to the plaintiff's goodwill</li>
+      </ul>
+      <p class="content-p">Passing off continues to be a viable remedy under Indian trademark law even for unregistered marks.</p>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Civil Remedies — Section 135</h2>
+      <p class="content-p">Civil remedies available to trademark owners include:</p>
+      <ul class="content-ul">
+        <li><strong>Injunctions</strong> — court orders restraining further infringement</li>
+        <li><strong>Damages</strong> — compensation for losses suffered</li>
+        <li><strong>Account of profits</strong> — requiring the infringer to hand over profits made</li>
+        <li><strong>Destruction</strong> of infringing goods</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Criminal Remedies — Sections 103 to 105</h2>
+      <p class="content-p">Criminal sanctions are available for counterfeiting and fraudulent use of trademarks, including:</p>
+      <ul class="content-ul">
+        <li>Imprisonment</li>
+        <li>Monetary penalties</li>
+        <li>Forfeiture of goods seized</li>
+        <li>Enhanced penalties for repeat offenders</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Deceptive Similarity</h2>
+      <p class="content-p">Even if two trademarks are not exactly the same, they can still be actionable if they look alike, sound alike, or create confusion in the market. The law focuses on how an <strong>average customer</strong> would react — not a specialist or lawyer.</p>
+    </div>
+
+  </div>
+  <footer><div class="footer-logo">Brand<span>Law</span></div><div class="footer-copy">© 2024 BrandLaw</div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  PAGE: RENEWAL                                     -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-renewal" class="page inner-page">
+  <div class="inner-hero">
+    <button class="inner-hero-back" onclick="showPage('home')">← Back to Home</button>
+    <h1 class="inner-hero-title">Renewal & Maintenance</h1>
+    <p class="inner-hero-sub">Keeping your trademark alive — timelines, grace periods, and restoration</p>
+  </div>
+  <div class="inner-content">
+
+    <div class="content-section">
+      <h2 class="content-h2">Legal Framework</h2>
+      <p class="content-p">The validity and continuation of trademark rights in India are governed by <strong>Section 25</strong> of the Trade Marks Act, 1999, read with the Trade Marks Rules, 2017.</p>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Renewal Timeline</h2>
+      <ol class="process-steps">
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>At the Time of Registration — Section 25(1)</h4>
+            <p>The trademark is registered for a period of ten years. Registered owners receive exclusive rights but must renew after ten years to maintain them.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Before Expiry of 10 Years</h4>
+            <p>The owner must submit a renewal application using the prescribed form and pay the applicable fee before expiration. Under Section 25(3), renewal extends protection by a further ten years automatically upon expiry.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Notice by Registrar — Section 25(3)</h4>
+            <p>The Registrar will send notice of the renewal obligation and fee conditions. However, this notice does not relieve the trademark owner of their own duty to renew.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Grace Period — Section 25(4)</h4>
+            <p>A six-month grace period allows renewal after the expiry date, provided the renewal fee plus mandatory surcharge is paid. Late renewal during this period still maintains the trademark.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Removal from Register — Section 25(4)</h4>
+            <p>If no renewal is filed within the grace period, the Registrar may remove the trademark. Once removed, statutory protection ceases and the mark becomes available to third parties.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h4>Restoration — Section 25(4)</h4>
+            <p>The owner may apply for restoration within one year of expiry, subject to payment of fees. If the Registrar is satisfied, the trademark is restored and renewed, reinstating the owner's rights.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Legal Effect of Renewal</h2>
+      <ul class="content-ul">
+        <li>Renewal does <strong>not create new rights</strong> — it extends the duration of existing rights</li>
+        <li>Continuous renewal ensures the trademark retains its <strong>validity, enforceability, and exclusivity</strong></li>
+        <li>Failure to renew may result in <strong>permanent loss of rights</strong> and adoption of the mark by another party</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>Key reminder:</strong> While the Registrar sends a notice, the obligation to renew rests entirely with the trademark owner. Set your own calendar reminders well in advance of the ten-year expiry date.</p>
+      </div>
+    </div>
+
+  </div>
+  <footer><div class="footer-logo">Brand<span>Law</span></div><div class="footer-copy">© 2024 BrandLaw</div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  PAGE: KEY CASES                                   -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-cases" class="page inner-page">
+  <div class="inner-hero">
+    <button class="inner-hero-back" onclick="showPage('home')">← Back to Home</button>
+    <h1 class="inner-hero-title">Key Cases</h1>
+    <p class="inner-hero-sub">Landmark Indian judgments that shaped trademark law in practice</p>
+  </div>
+  <div class="inner-content">
+
+    <p class="content-p" style="margin-bottom:2rem;">These real cases illustrate how abstract legal principles operate in practice. Each case established a lasting principle that continues to guide courts and practitioners.</p>
+
+    <div class="case-block">
+      <div class="case-header">Colgate v. Anchor</div>
+      <div class="case-body">
+        <p>Two tooth powder brands used similar red and white packaging. Even though their names were different, the court found that consumers could still get confused by the visual similarity in packaging.</p>
+        <p>The application was refused.</p>
+        <p class="case-principle">Principle: Your packaging and overall look matter — not just the name.</p>
+      </div>
+    </div>
+
+    <div class="case-block">
+      <div class="case-header">"RASOI" Oil Case</div>
+      <div class="case-body">
+        <p>A company attempted to trademark the word "RASOI" (meaning kitchen in Hindi) for cooking oil. The court rejected the application.</p>
+        <p class="case-principle">Principle: You cannot trademark words that directly describe the product or its intended use.</p>
+      </div>
+    </div>
+
+    <div class="case-block">
+      <div class="case-header">"Simla" Tobacco Case</div>
+      <div class="case-body">
+        <p>A company sought to register "Simla" — a well-known hill station — as a trademark for tobacco products. The court declined to allow it.</p>
+        <p class="case-principle">Principle: Geographical names are difficult to protect unless they have acquired a strong and exclusive association with the applicant's brand.</p>
+      </div>
+    </div>
+
+    <div class="case-block">
+      <div class="case-header">"Bemisal" Rice Case</div>
+      <div class="case-body">
+        <p>"Bemisal" means "unmatched" — a quality-descriptive word. Ordinarily such words are not registrable. However, the company had used the name for years and built a strong reputation. The court allowed registration.</p>
+        <p class="case-principle">Principle: Even descriptive names can be protected if consumers clearly and exclusively link them to your brand (acquired distinctiveness).</p>
+      </div>
+    </div>
+
+    <div class="case-block">
+      <div class="case-header">"Vishnu Cement" Case</div>
+      <div class="case-body">
+        <p>A company attempted to use the name "Vishnu" — a Hindu deity — as a trademark. The court rejected the application on the grounds that it hurt religious sentiments.</p>
+        <p class="case-principle">Principle: Trademarks should not hurt religious sentiments (Section 9(2)).</p>
+      </div>
+    </div>
+
+    <div class="case-block">
+      <div class="case-header">Bajaj Case</div>
+      <div class="case-body">
+        <p>Another business attempted to use the name "Bajaj" for their goods, seeking to benefit from the reputation of the well-known Bajaj brand. The court intervened and stopped them.</p>
+        <p class="case-principle">Principle: You cannot use someone else's well-known name to benefit from their established reputation.</p>
+      </div>
+    </div>
+
+    <div class="case-block">
+      <div class="case-header">Benz Case</div>
+      <div class="case-body">
+        <p>Someone used the name "BENZ" in connection with goods unrelated to automobiles. The court still prohibited this use.</p>
+        <p class="case-principle">Principle: Famous brands receive extra protection even outside their usual product categories (well-known trademark doctrine, Section 11(2)).</p>
+      </div>
+    </div>
+
+    <div class="content-section" style="margin-top:2.5rem;">
+      <h2 class="content-h2">Recent Developments</h2>
+      <ul class="content-ul">
+        <li>Trademark law now covers <strong>service brands</strong> (apps, salons, platforms, etc.)</li>
+        <li>Formal recognition of <strong>well-known trademarks</strong> and <strong>trade dress</strong></li>
+        <li><strong>IPAB (Intellectual Property Appellate Board)</strong> was dissolved in 2021 — trademark appeals now go directly to <strong>High Courts</strong></li>
+        <li>Increased <strong>online filing</strong> and streamlined processes through the Trade Marks Registry</li>
+      </ul>
+    </div>
+
+  </div>
+  <footer><div class="footer-logo">Brand<span>Law</span></div><div class="footer-copy">© 2024 BrandLaw</div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  PAGE: GOING GLOBAL                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-global" class="page inner-page">
+  <div class="inner-hero">
+    <button class="inner-hero-back" onclick="showPage('home')">← Back to Home</button>
+    <h1 class="inner-hero-title">Going Global</h1>
+    <p class="inner-hero-sub">Protecting your brand beyond India's borders</p>
+  </div>
+  <div class="inner-content">
+
+    <div class="content-section">
+      <h2 class="content-h2">Why International Protection Matters</h2>
+      <p class="content-p">An Indian trademark registration protects your brand <strong>only within India</strong>. If you plan to expand internationally, you need separate protection in each target country or region.</p>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">1. Madrid Protocol — Most Popular & Efficient</h2>
+      <p class="content-p">The Madrid Protocol allows you to apply for trademark protection in multiple countries using a single application. India is a member of this system.</p>
+      <h3 class="content-h3">How It Works</h3>
+      <ol class="process-steps">
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content"><h4>Prerequisite</h4><p>You must have a registered trademark in India or a pending application ("home registration").</p></div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content"><h4>File Internationally</h4><p>Submit an international application through the Indian Trademark Office, selecting your target countries.</p></div>
+        </li>
+        <li class="process-step">
+          <div class="step-num"></div>
+          <div class="step-content"><h4>Country Examination</h4><p>Each chosen country examines your mark separately. Approval is not automatic — local laws apply.</p></div>
+        </li>
+      </ol>
+      <div class="highlight-box">
+        <p><strong>Important:</strong> If your Indian trademark is cancelled within 5 years of international registration, your international rights may also be affected ("central attack" vulnerability).</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">2. Direct Filing — Country by Country</h2>
+      <p class="content-p">You apply separately in each country where you want protection, hiring a local attorney and following that country's specific process.</p>
+      <p class="content-p"><strong>Best for:</strong> Protection in only 1–2 countries, or countries not part of the Madrid Protocol.</p>
+      <ul class="content-ul">
+        <li>More expensive</li>
+        <li>More paperwork</li>
+        <li>Separate renewals for each country</li>
+        <li>Greater control over individual applications</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">3. Regional Trademark Systems</h2>
+      <h3 class="content-h3">European Union Trademark (EUTM)</h3>
+      <p class="content-p">One application grants protection across all EU member states, filed through the EU Intellectual Property Office (EUIPO). Best for businesses targeting Europe as a whole.</p>
+      <div class="blue-box"><p><strong>Note:</strong> If the mark is rejected in one EU country on absolute grounds, it may affect the entire EU application.</p></div>
+
+      <h3 class="content-h3">African Regional Systems</h3>
+      <ul class="content-ul">
+        <li><strong>ARIPO</strong> — covers multiple English-speaking African countries</li>
+        <li><strong>OAPI</strong> — covers mainly French-speaking African countries</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2 class="content-h2">Which Option Should You Choose?</h2>
+      <ul class="content-ul">
+        <li><strong>Many countries?</strong> → Madrid Protocol</li>
+        <li><strong>Only 1–2 countries?</strong> → Direct filing</li>
+        <li><strong>Targeting a region like Europe?</strong> → Regional system</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>Quick Tip:</strong> Before applying internationally — check availability of your trademark in that country, ensure no conflicts with existing brands, and consider translation or cultural meaning issues in local languages.</p>
+      </div>
+    </div>
+
+  </div>
+  <footer><div class="footer-logo">Brand<span>Law</span></div><div class="footer-copy">© 2024 BrandLaw</div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  PAGE: GLOSSARY & LINKS                            -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="page-glossary" class="page inner-page">
+  <div class="inner-hero">
+    <button class="inner-hero-back" onclick="showPage('home')">← Back to Home</button>
+    <h1 class="inner-hero-title">Glossary & Useful Links</h1>
+    <p class="inner-hero-sub">Plain-language definitions and trusted resources</p>
+  </div>
+  <div class="inner-content">
+
+    <div class="content-section">
+      <h2 class="content-h2">Key Terms Explained</h2>
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <div class="glossary-term">Trademark</div>
+          <div class="glossary-def">Your brand name, logo, tagline, or other distinctive sign that identifies the source of your goods or services.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Distinctive</div>
+          <div class="glossary-def">Unique and recognisable — capable of identifying your goods/services and distinguishing them from others in the market.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Infringement</div>
+          <div class="glossary-def">Unauthorised use of a registered trademark (or a deceptively similar mark) in a way that is likely to cause consumer confusion.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Passing Off</div>
+          <div class="glossary-def">A common law remedy that prevents someone from misleading consumers into thinking their goods or services come from your brand.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Trade Dress</div>
+          <div class="glossary-def">The overall visual appearance of a product or its packaging — including colours, shape, and design — that identifies its source.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Well-Known Mark</div>
+          <div class="glossary-def">A famous trademark with broader protection — can be enforced even against unrelated goods or services if its reputation is being exploited.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Deceptive Similarity</div>
+          <div class="glossary-def">A mark that is close enough to an existing trademark — in appearance, sound, or impression — that it could mislead an average consumer.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Madrid Protocol</div>
+          <div class="glossary-def">An international treaty allowing trademark owners to seek protection in multiple countries through a single application.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Registrar</div>
+          <div class="glossary-def">The Controller General of Patents, Designs and Trade Marks — the official body responsible for examining and granting trademark registrations in India.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Opposition</div>
+          <div class="glossary-def">A formal objection filed by a third party during the publication stage, challenging the registration of a trademark application.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Acquired Distinctiveness</div>
+          <div class="glossary-def">When a mark that was originally descriptive becomes protectable because the public has come to associate it with a specific source through long use.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">IPAB</div>
+          <div class="glossary-def">Intellectual Property Appellate Board — the specialised tribunal that heard trademark appeals until it was dissolved in 2021. Appeals now go to High Courts.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section" style="margin-top:2.5rem;">
+      <h2 class="content-h2">Useful Links</h2>
+      <ul class="links-list">
+        <li>
+          <div class="link-label">Official Registry</div>
+          <a href="https://ipindia.gov.in" target="_blank">🔗 Indian Trademark Registry — ipindia.gov.in</a>
+        </li>
+        <li>
+          <div class="link-label">International Trademarks</div>
+          <a href="https://www.wipo.int" target="_blank">🔗 WIPO (World Intellectual Property Organization) — wipo.int</a>
+        </li>
+        <li>
+          <div class="link-label">Indian Legal News</div>
+          <a href="https://www.livelaw.in" target="_blank">🔗 Live Law — livelaw.in</a>
+        </li>
+        <li>
+          <div class="link-label">Business & Law Updates</div>
+          <a href="https://www.barandbench.com" target="_blank">🔗 Bar & Bench — barandbench.com</a>
+        </li>
+        <li>
+          <div class="link-label">EU Trademarks</div>
+          <a href="https://euipo.europa.eu" target="_blank">🔗 EUIPO — euipo.europa.eu</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+  <footer><div class="footer-logo">Brand<span>Law</span></div><div class="footer-copy">© 2024 BrandLaw</div></footer>
+</div>
+
+<script>
+// ── PAGE ROUTING ──
+const pages = {
+  'home': 'page-home',
+  'what-is': 'page-what-is',
+  'eligibility': 'page-eligibility',
+  'registration': 'page-registration',
+  'enforcement': 'page-enforcement',
+  'renewal': 'page-renewal',
+  'cases': 'page-cases',
+  'global': 'page-global',
+  'glossary': 'page-glossary',
+};
+
+function showPage(key) {
+  Object.values(pages).forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  document.getElementById(pages[key]).classList.add('active');
+  window.scrollTo(0, 0);
+
+  // update nav active state
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+  const map = {
+    'what-is': 0, 'eligibility': 1, 'registration': 2,
+    'enforcement': 3, 'renewal': 4, 'cases': 5, 'global': 6, 'glossary': 7
+  };
+  if (key in map) {
+    document.querySelectorAll('.nav-btn')[map[key]].classList.add('active');
+  }
+}
+
+// ── SEARCH INDEX ──
+const searchIndex = [
+  // What is a trademark
+  { term: 'trademark', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'mark', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'section 2', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'graphical representation', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'logo', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'brand name', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'tagline', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'apple', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'goodwill', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'licensing', page: 'what-is', pageLabel: 'What is a Trademark?' },
+  { term: 'franchising', page: 'what-is', pageLabel: 'What is a Trademark?' },
+
+  // Eligibility
+  { term: 'eligibility', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'section 9', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'section 11', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'absolute grounds', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'relative grounds', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'distinctiveness', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'distinctive', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'generic', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'descriptive', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'suggestive', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'arbitrary', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'fanciful', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'well-known', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'well known', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'confusion', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'deceptive similarity', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'adidas', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'google', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'kodak', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'religious', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+  { term: 'colour combination', page: 'eligibility', pageLabel: 'Trademark Eligibility' },
+
+  // Registration
+  { term: 'registration', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'section 18', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'section 19', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'section 20', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'section 21', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'section 23', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'application', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'examination', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'publication', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'opposition', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'registrar', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'trade marks journal', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'objection', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'class', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'classification', page: 'registration', pageLabel: 'Registration Process' },
+  { term: 'certificate', page: 'registration', pageLabel: 'Registration Process' },
+
+  // Enforcement
+  { term: 'enforcement', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'infringement', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'section 29', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'section 135', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'passing off', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'cease and desist', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'injunction', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'damages', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'criminal', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'counterfeiting', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'misrepresentation', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'dilution', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'civil remedy', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+  { term: 'account of profits', page: 'enforcement', pageLabel: 'Enforcement & Protection' },
+
+  // Renewal
+  { term: 'renewal', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+  { term: 'section 25', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+  { term: 'ten years', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+  { term: 'grace period', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+  { term: 'restoration', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+  { term: 'removal', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+  { term: 'expiry', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+  { term: 'surcharge', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+  { term: 'maintenance', page: 'renewal', pageLabel: 'Renewal & Maintenance' },
+
+  // Cases
+  { term: 'colgate', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'anchor', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'rasoi', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'simla', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'bemisal', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'vishnu', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'bajaj', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'benz', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'case', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'judgment', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'court', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'ipab', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'high court', page: 'cases', pageLabel: 'Key Cases' },
+  { term: 'packaging', page: 'cases', pageLabel: 'Key Cases' },
+
+  // Global
+  { term: 'madrid protocol', page: 'global', pageLabel: 'Going Global' },
+  { term: 'international', page: 'global', pageLabel: 'Going Global' },
+  { term: 'global', page: 'global', pageLabel: 'Going Global' },
+  { term: 'eu trademark', page: 'global', pageLabel: 'Going Global' },
+  { term: 'euipo', page: 'global', pageLabel: 'Going Global' },
+  { term: 'aripo', page: 'global', pageLabel: 'Going Global' },
+  { term: 'oapi', page: 'global', pageLabel: 'Going Global' },
+  { term: 'wipo', page: 'global', pageLabel: 'Going Global' },
+  { term: 'direct filing', page: 'global', pageLabel: 'Going Global' },
+  { term: 'regional', page: 'global', pageLabel: 'Going Global' },
+  { term: 'europe', page: 'global', pageLabel: 'Going Global' },
+  { term: 'africa', page: 'global', pageLabel: 'Going Global' },
+  { term: 'central attack', page: 'global', pageLabel: 'Going Global' },
+  { term: 'translation', page: 'global', pageLabel: 'Going Global' },
+
+  // Glossary
+  { term: 'glossary', page: 'glossary', pageLabel: 'Glossary & Links' },
+  { term: 'trade dress', page: 'glossary', pageLabel: 'Glossary & Links' },
+  { term: 'acquired distinctiveness', page: 'glossary', pageLabel: 'Glossary & Links' },
+  { term: 'ipindia', page: 'glossary', pageLabel: 'Glossary & Links' },
+  { term: 'livelaw', page: 'glossary', pageLabel: 'Glossary & Links' },
+  { term: 'bar and bench', page: 'glossary', pageLabel: 'Glossary & Links' },
+  { term: 'definition', page: 'glossary', pageLabel: 'Glossary & Links' },
+];
+
+function handleSearch(val) {
+  const container = document.getElementById('search-results');
+  if (!val.trim()) { container.style.display = 'none'; return; }
+
+  const q = val.trim().toLowerCase();
+  const seen = new Set();
+  const matches = searchIndex.filter(item => {
+    if (item.term.includes(q) && !seen.has(item.page + item.pageLabel)) {
+      seen.add(item.page + item.pageLabel);
+      return true;
+    }
+    return false;
+  });
+
+  if (matches.length === 0) {
+    container.innerHTML = `<div class="sr-header">Results</div><div class="sr-empty">No results found for "${val}"</div>`;
+  } else {
+    // deduplicate by page
+    const byPage = {};
+    matches.forEach(m => {
+      if (!byPage[m.page]) byPage[m.page] = { page: m.page, label: m.pageLabel, terms: [] };
+      byPage[m.page].terms.push(m.term);
+    });
+
+    container.innerHTML = `<div class="sr-header">${Object.keys(byPage).length} page(s) found</div>` +
+      Object.values(byPage).map(r => `
+        <div class="sr-item" onclick="showPage('${r.page}'); document.getElementById('search-results').style.display='none'; document.getElementById('searchInput').value='';">
+          <div class="sr-item-title">${r.label}</div>
+          <div class="sr-item-sub">Matches: ${r.terms.slice(0,3).join(', ')}${r.terms.length > 3 ? '…' : ''}</div>
+        </div>
+      `).join('');
+  }
+  container.style.display = 'block';
+}
+
+let hideTimeout;
+function delayHideSearch() {
+  hideTimeout = setTimeout(() => {
+    document.getElementById('search-results').style.display = 'none';
+  }, 200);
+}
+document.getElementById('search-results').addEventListener('mousedown', () => clearTimeout(hideTimeout));
+</script>
+</body>
+</html>
